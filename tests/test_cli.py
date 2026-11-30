@@ -24,6 +24,22 @@ def test_cli_evaluate(capsys):
     assert result['judged']==2
 
 
+def test_cli_plan_respects_quota_and_conservation(capsys):
+    assert main(['plan','primary','--quota','3'])==0
+    result=json.loads(capsys.readouterr().out)
+    assert result['policy']=='adaptive'
+    assert result['quota']==3 and result['used']==3 and result['remaining']==0
+    assert len(result['steps'])==3
+    assert result['snapshot_stamp']
+
+
+def test_cli_plan_naive_policy(capsys):
+    assert main(['plan','primary','--quota','2','--policy','naive'])==0
+    result=json.loads(capsys.readouterr().out)
+    assert result['policy']=='naive'
+    assert all(step['adjustment']==1.0 for step in result['steps'])
+
+
 def test_cli_custom_request_does_not_mutate_samples(capsys,tmp_path):
     import baypass.settings as settings
     payload=settings.case_records()[0]['request']; payload['top_k']=1

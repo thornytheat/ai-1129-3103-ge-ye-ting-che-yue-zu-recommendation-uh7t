@@ -8,6 +8,8 @@ from .flow import run_search,replay
 from .settings import TITLE, ROLE, FORM, SCENARIO, case_records, source_records
 from .commute_profile.contracts import RequestError
 from .commute_profile.service import FIELD_RULES,describe_request,parse
+from .garage_calendar.service import snapshot
+from .verification_plan.service import DEFAULT_QUOTA, MAX_QUOTA, run_plan
 
 app=FastAPI(title=TITLE,description=SCENARIO,redoc_url=None)
 search_router=APIRouter(prefix='/api/v1',tags=[FORM])
@@ -40,6 +42,17 @@ def run_stage(phase,external:Annotated[dict,Body(description=FORM)]):
     if phase=='request':
         return describe_request(parse(external))
     return run_search(external,source_records()).stage(phase)
+
+
+@search_router.post('/verification_plan')
+def verification_plan(
+    external:Annotated[dict,Body(description=FORM)],
+    quota:Annotated[int,Query(ge=1,le=MAX_QUOTA,description='本单核验名额，落选也占名额')]=DEFAULT_QUOTA,
+    policy:Annotated[Literal['adaptive','naive'],Query(description='adaptive 随拒因调整下一家，naive 固定召回顺序')]='adaptive',
+):
+    request=parse(external)
+    view=snapshot(source_records(),request.as_of)
+    return run_plan(request,view,quota=quota,policy=policy).as_receipt()
 
 
 for slug,step in (('commute_profile', 'request'), ('garage_calendar', 'snapshot'), ('access_recall', 'recall'), ('overnight_access', 'eligibility'), ('monthly_value', 'ranking'), ('parking_reconcile', 'audit'), ('search', 'audit')):

@@ -38,3 +38,29 @@ def test_evaluate_keeps_empty_truth_count():
     assert response.status_code==200
     assert response.json()['cases']==3
     assert response.json()['empty_truth']==1
+
+
+def test_verification_plan_endpoint_enforces_quota_and_version_stamp():
+    payload=case_records()[0]['request']
+    response=client.post('/api/v1/verification_plan?quota=3',json=payload)
+    assert response.status_code==200
+    data=response.json()
+    assert data['quota']==3 and data['used']==3 and data['remaining']==0
+    assert data['quota']==data['used']+data['remaining']
+    assert len(data['snapshot_stamp'])==64
+    # 落选同样占名额，只有双合格车库进入 admitted
+    assert all(step['outcome']['allowed']==(not step['outcome']['reasons']) for step in data['steps'])
+    assert set(data['admitted'])=={step['id'] for step in data['steps'] if step['outcome']['allowed']}
+
+
+def test_verification_plan_rejects_out_of_range_quota():
+    payload=case_records()[0]['request']
+    assert client.post('/api/v1/verification_plan?quota=0',json=payload).status_code==422
+    assert client.post('/api/v1/verification_plan?quota=31',json=payload).status_code==422
+
+
+def test_verification_plan_naive_and_adaptive_share_first_pick():
+    payload=case_records()[0]['request']
+    naive=client.post('/api/v1/verification_plan?quota=2&policy=naive',json=payload).json()
+    adaptive=client.post('/api/v1/verification_plan?quota=2&policy=adaptive',json=payload).json()
+    assert naive['steps'][0]['id']==adaptive['steps'][0]['id']

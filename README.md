@@ -17,8 +17,13 @@ docker compose exec -T app python -m baypass.cli search primary
 ```sh
 docker compose exec -T app python -m baypass.cli cases
 docker compose exec -T app python -m baypass.cli search exception
+docker compose exec -T app python -m baypass.cli plan primary --quota 6
 docker compose exec -T app python -m baypass.cli evaluate --cutoff 5
 ```
+
+## 在线核验名额
+
+`POST /api/v1/verification_plan` 按每单名额（`quota`，落选也占名额）顺序核验，`policy=adaptive` 随已核拒因决定下一家、`naive` 固定召回顺序用于对照。只有通行与整月报价都合格的车库进入 `admitted`；回执带每步降权依据与 `snapshot_stamp`，台账换版后旧核验结果失效，禁止混用两版依据。字段与口径见 [docs/SPEC.md](docs/SPEC.md) 的“在线核验编排”。
 
 ## 输入和复核
 

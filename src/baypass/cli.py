@@ -6,6 +6,9 @@ import sys
 from .flow import replay,run_search,sample_case
 from .settings import TITLE,case_records,read_json,source_records
 from .commute_profile.contracts import RequestError
+from .commute_profile.service import parse
+from .garage_calendar.service import snapshot
+from .verification_plan.service import run_plan
 
 STAGES=('request','snapshot','recall','eligibility','ranking','audit')
 
@@ -26,6 +29,9 @@ LEDGER=('--ledger',{'help':'覆盖台账文件'})
 STAGE=('--stage',{'choices':STAGES,'default':'audit'})
 OPERATIONS=(Operation('cases','查看内置单据',()),
             Operation('search','查询示例单据',(('case',{'nargs':'?','default':'primary'}),LEDGER,STAGE)),
+            Operation('plan','按核验名额自适应编排',(('case',{'nargs':'?','default':'primary'}),LEDGER,
+                ('--quota',{'type':int,'default':8,'help':'本单核验名额（1–30），落选也占名额'}),
+                ('--policy',{'choices':('adaptive','naive'),'default':'adaptive'}))),
             Operation('inspect','核对请求文件',(('request',{}),LEDGER,STAGE)),
             Operation('evaluate','复盘推荐排序',(LEDGER,('--cutoff',{'type':int,'default':5}))))
 
@@ -36,6 +42,11 @@ def execute(options):
     catalog=source_records(options.ledger)
     if options.op=='evaluate':
         return replay(case_records(),catalog,options.cutoff)
+    if options.op=='plan':
+        payload=sample_case(options.case)['request']
+        request=parse(payload)
+        view=snapshot(catalog,request.as_of)
+        return run_plan(request,view,quota=options.quota,policy=options.policy).as_receipt()
     payload=sample_case(options.case)['request'] if options.op=='search' else read_json(options.request)
     return run_search(payload,catalog).stage(options.stage)
 
