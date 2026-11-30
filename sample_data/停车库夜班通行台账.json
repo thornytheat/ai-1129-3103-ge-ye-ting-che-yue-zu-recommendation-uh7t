@@ -1,0 +1,299 @@
+[
+  {
+    "id": "G-01",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": "北苑",
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    }
+  },
+  {
+    "id": "G-02",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑职住中心北门",
+    "index_text": "北苑 月租 夜间 门岗",
+    "group": "北区物业",
+    "facts": {
+      "district": "北苑",
+      "open": 1140,
+      "close": 480,
+      "closures": [],
+      "clearance": 210,
+      "base": 525,
+      "night_fee": 0,
+      "meters": 160
+    }
+  },
+  {
+    "id": "G-03",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "清枫夜场公用库",
+    "index_text": "北苑 月租 夜间",
+    "group": "云车",
+    "facts": {
+      "district": "北苑",
+      "open": 1140,
+      "close": 420,
+      "closures": [],
+      "clearance": 230,
+      "base": 480,
+      "night_fee": 4,
+      "meters": 250
+    }
+  },
+  {
+    "id": "G-04",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑中心下沉库",
+    "index_text": "北苑 月租 夜间",
+    "group": "北区物业",
+    "facts": {
+      "district": "北苑",
+      "open": 1140,
+      "close": 480,
+      "closures": [
+        "Fri"
+      ],
+      "clearance": 200,
+      "base": 440,
+      "night_fee": 3,
+      "meters": 115
+    }
+  },
+  {
+    "id": "G-05",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "西园科研街停车楼",
+    "index_text": "西园 月租 夜间",
+    "group": "城泊",
+    "facts": {
+      "district": "西园",
+      "open": 1020,
+      "close": 510,
+      "closures": [],
+      "clearance": 240,
+      "base": 390,
+      "night_fee": 0,
+      "meters": 200
+    }
+  },
+  {
+    "id": "G-06",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑共享楼底库",
+    "index_text": "北苑 月租 夜间",
+    "group": "云车",
+    "facts": {
+      "district": "北苑",
+      "open": 960,
+      "close": 540,
+      "closures": [],
+      "clearance": 188,
+      "base": 715,
+      "night_fee": 3,
+      "meters": 260
+    }
+  },
+  {
+    "id": "G-07",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑高车位专库",
+    "index_text": "北苑 高车 月租",
+    "group": "启程车场",
+    "facts": {
+      "district": "北苑",
+      "open": 1050,
+      "close": 540,
+      "closures": [],
+      "clearance": 245,
+      "base": 800,
+      "night_fee": 5,
+      "meters": 315
+    }
+  },
+  {
+    "id": "G-08",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑白天访客库",
+    "index_text": "北苑 日间 月租",
+    "group": "北区物业",
+    "facts": {
+      "district": "北苑",
+      "open": 480,
+      "close": 1320,
+      "closures": [],
+      "clearance": 240,
+      "base": 310,
+      "night_fee": 0,
+      "meters": 100
+    }
+  },
+  {
+    "id": "G-01",
+    "revision": 2,
+    "published_at": "2026-11-29T13:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库 · 午后修订",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": "北苑",
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    },
+    "future_fixture": true
+  },
+  {
+    "id": "G-01-REVIEW",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": null,
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    }
+  },
+  {
+    "id": "G-01-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": "北苑",
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    }
+  },
+  {
+    "id": "G-01-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库 · 冲突回执",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": "北苑",
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    }
+  },
+  {
+    "id": "G-01",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北苑园区二号库",
+    "index_text": "北苑 月租 夜间 电梯",
+    "group": "城泊",
+    "facts": {
+      "district": "北苑",
+      "open": 1080,
+      "close": 510,
+      "closures": [],
+      "clearance": 205,
+      "base": 505,
+      "night_fee": 2.5,
+      "meters": 420
+    }
+  },
+  {
+    "id": "G-08",
+    "revision": 1,
+    "published_at": "2026-10-21T09:00:00+08:00",
+    "effective_from": "2026-10-21T09:00:00+08:00",
+    "effective_to": "2026-11-20T08:00:00+08:00",
+    "status": "live",
+    "title": "北苑白天访客库 · 初次登记",
+    "index_text": "北苑 日间 月租",
+    "group": "北区物业",
+    "facts": {
+      "district": "北苑",
+      "open": 480,
+      "close": 1320,
+      "closures": [],
+      "clearance": 240,
+      "base": 310,
+      "night_fee": 0,
+      "meters": 100
+    }
+  }
+]

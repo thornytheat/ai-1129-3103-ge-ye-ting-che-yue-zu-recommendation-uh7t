@@ -1,0 +1,68 @@
+[
+  {
+    "key": "primary",
+    "label": "隔夜通勤",
+    "judgments": {
+      "G-02": 3,
+      "G-01": 2
+    },
+    "request": {
+      "text": "北苑 月租 夜间",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "district": "北苑",
+        "arrival": 1290,
+        "leave": 450,
+        "nights": [
+          "Mon",
+          "Fri"
+        ],
+        "clearance": 185,
+        "budget": 680
+      }
+    }
+  },
+  {
+    "key": "secondary",
+    "label": "高车身夜班",
+    "judgments": {
+      "G-07": 3
+    },
+    "request": {
+      "text": "北苑 月租 高车",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "district": "北苑",
+        "arrival": 1320,
+        "leave": 480,
+        "nights": [
+          "Tue"
+        ],
+        "clearance": 218,
+        "budget": 950
+      }
+    }
+  },
+  {
+    "key": "exception",
+    "label": "预算不足",
+    "judgments": {},
+    "request": {
+      "text": "北苑 月租",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "district": "北苑",
+        "arrival": 1290,
+        "leave": 450,
+        "nights": [
+          "Mon"
+        ],
+        "clearance": 185,
+        "budget": 200
+      }
+    }
+  }
+]
